@@ -2,10 +2,7 @@
 
 This application provides a way of tracking football bets as well as obatining up-to-date statistics about the top teams in the most competitive European domestic leagues.
 
-## Team Results
-Inside the ***get_teams_stats.py*** file, information regarding selected teams are scraped from *Transfermarkt* and saved inside **xlsx** spreadsheets, both in summary and detail.
-
-The comprehensive list of statistics contains:
+The comprehensive list of teams statistics contains:
 
 - Home matches: wins/draws/losses (+ percentage), points/match, goals scored (+ /match), goals conceded (+ /match) and  goal difference
 - Away matches: wins/draws/losses (+ percentage), points/match, goals scored (+ /match), goals conceded (+ /match) and  goal difference
@@ -50,6 +47,18 @@ The teams which are tracked are the following, grouped by their respective leagu
     - OGC Nice
     - Paris Saint-Germain
 
+## Team Results
+Inside the ***get_teams_stats.py*** file, information regarding selected teams are scraped from *Transfermarkt* and saved inside **xlsx** spreadsheets, both in summary and detail.
+
+The forementioned teams are grouped by league inside dictionaries. After taking the season as input argument from the frontend, each team has the *Transfermarkt* link with the results from that season set as the value of the pair, with the name as the key. Additionally, all the leagues are also saved inside a key-value pair dictionary.
+
+The following step involves creating spreadsheets for the data, again using the season for the name.
+
+Then, the ***retrieve_data*** function is defined. This is the core part of the script, where the home and away records are scraped, inside the ***section*** variable. This variable contains the entire HTML response body, so a new variable ***table*** is defined to contain only the tables with the number of wins, draws etc. The third value, ***data***, holds the tokenized values, that are then allocated to variables with specific names for each type of metric. The function ends with writing all the information inside the spreadsheet. Note: only the table contents are populated at this step, without column and row heads.
+
+The next part is the actual calling of the function using a for loop based on each league. Here, ***k*** and ***v*** represent the key-value pairs for the leagues, whereas ***i*** is the index allocating the correct cell for the data to be written.
+
+The last portion of the script takes care of the column heads - populated with each metric significance - and row heads - populated with the teams' names - for both the simplified and detailed spreadsheets, differentiated by the ***_detailed*** suffix.
 
 ## Betting Statistics 
 The ***extract_bet_info.py*** scirpt uses the Tesseract OCR library to list both the home and away teams and also the date of the match from an uploaded image that is temporarily stored in the current working directory. Then, the result is collected from *TheSportsDB* using their public API (check out https://www.thesportsdb.com/documentation#v1). The next step is checking the placed bet against the acutal result and updating the betting record and bank balance.
